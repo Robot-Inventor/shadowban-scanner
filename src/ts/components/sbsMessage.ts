@@ -24,6 +24,9 @@ class SbsMessage extends LitElement {
     @property({ reflect: true, type: Array })
     public notes: TranslationKey[] = [];
 
+    @property({ reflect: true, type: String })
+    public warning?: TranslationKey;
+
     @property({ reflect: true, type: Boolean })
     public isAlert = false;
 
@@ -93,6 +96,10 @@ class SbsMessage extends LitElement {
 
         .shadowban-scanner-message ul li {
             list-style: none;
+        }
+
+        .shadowban-scanner-message-warning {
+            margin-top: 0.75em;
         }
 
         .shadowban-scanner-message-note {
@@ -166,6 +173,17 @@ class SbsMessage extends LitElement {
         return html`<button @click=${this.expand.bind(this)} data-sb-translation="showMore"></button>`;
     }
 
+    private getWarning(): "" | ReturnType<typeof html> {
+        if (!this.warning) return "";
+
+        const warningClasses = classMap({
+            "shadowban-scanner-collapsed-content": !this.isExpanded,
+            "shadowban-scanner-message-warning": true
+        });
+
+        return html`<div class=${warningClasses} data-sb-translation=${this.warning}></div>`;
+    }
+
     private getDetails(): "" | ReturnType<typeof html> {
         if (!this.details.length) return "";
 
@@ -230,7 +248,8 @@ class SbsMessage extends LitElement {
                 @click=${SbsMessage.cancelClickEvent.bind(this)}
             >
                 <span data-sb-translation=${this.summary}></span>
-                ${this.getShowMoreButton()} ${this.getDetails()} ${this.getNotes()} ${this.getTweetButton()}
+                ${this.getShowMoreButton()} ${this.getDetails()} ${this.getWarning()} ${this.getNotes()}
+                ${this.getTweetButton()}
             </div>
         `;
     }

@@ -9,6 +9,7 @@ interface SbsMessageWrapperOptionsBase {
     summary: TranslationKey;
     details: SbsMessageDetails;
     notes: TranslationKey[];
+    warning?: TranslationKey;
 
     isAlert: boolean;
     isExpanded: boolean;
@@ -45,6 +46,11 @@ class SbsMessageWrapper {
 
         sbsMessage.details = options.details;
         sbsMessage.notes = options.notes;
+
+        if (options.warning) {
+            sbsMessage.warning = options.warning;
+        }
+
         sbsMessage.isExpanded = options.isExpanded;
         sbsMessage.isTweetButtonShown = options.isTweetButtonShown;
         sbsMessage.isNoteShown = options.isNoteShown;

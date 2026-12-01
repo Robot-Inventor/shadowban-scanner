@@ -108,7 +108,7 @@ const generateMessageDataForXwebTweet = (
      */
     details.push(isFlagged ? "tweetIsNotSearchable" : "tweetIsSearchable");
 
-    return {
+    const messageData: SbsMessageWrapperOptionsForTweets = {
         details,
 
         isAlert: hasProblem || isFlagged,
@@ -125,6 +125,12 @@ const generateMessageDataForXwebTweet = (
 
         type: "tweet"
     };
+
+    if (typeof data.props.user?.possibly_sensitive === "undefined") {
+        messageData.warning = "openProfileForDetailedAccountStatus";
+    }
+
+    return messageData;
 };
 
 const generateMessageDataForXwebProfile = (
