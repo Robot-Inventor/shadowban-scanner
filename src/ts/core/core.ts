@@ -142,7 +142,7 @@ class Core {
         if (!data.isLoggedInUser && !this.settings.enableForOtherUsersProfiles) return;
 
         const messageData = generateMessageDataForXwebProfile(data, this.onMessageCallback, this.settings);
-        const container = document.querySelector("main h1")?.parentElement;
+        const container = document.querySelector(".\\@container:has(h1)");
         if (!messageData || !container) return;
 
         const sbsMessageWrapper = new SbsMessageWrapper(messageData);
