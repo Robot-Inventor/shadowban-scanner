@@ -21,6 +21,7 @@ interface SbsMessageWrapperOptionsBase {
 }
 
 interface SbsMessageWrapperOptionsForTweets extends SbsMessageWrapperOptionsBase {
+    isFocalMode?: boolean;
     type: "tweet";
     tweet: Tweet;
 }
@@ -52,7 +53,7 @@ class SbsMessageWrapper {
 
         if (options.type === "tweet") {
             this.tweet = options.tweet;
-            sbsMessage.isFocalMode = options.tweet.metadata.isFocalMode;
+            sbsMessage.isFocalMode = options.isFocalMode ?? options.tweet.metadata.isFocalMode;
         }
 
         sbsMessage.setAttribute(SHADOW_TRANSLATION_ATTRIBUTE, "");
@@ -71,8 +72,7 @@ class SbsMessageWrapper {
             "[data-testid='UserName'] div:first-child span"
         ].join(",");
 
-        const text = document.querySelector(TEXT_SELECTOR);
-        if (!text) throw new Error("Failed to get user name span of post");
+        const text = document.querySelector(TEXT_SELECTOR) ?? document.querySelector("main") ?? document.body;
 
         const { color } = getComputedStyle(text);
 

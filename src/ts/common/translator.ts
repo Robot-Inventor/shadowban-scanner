@@ -64,7 +64,7 @@ class Translator {
         targetElements.forEach((element) => {
             const translationKey = element.getAttribute(TRANSLATION_ATTRIBUTE) as keyof TranslationData;
             const substitutions = element.getAttribute("data-sb-translation-substitutions");
-            const parsedSubstitutions = parseTranslationSubstitutions(substitutions ?? "");
+            const parsedSubstitutions = substitutions ? parseTranslationSubstitutions(substitutions) : null;
             const translatedText = parsedSubstitutions
                 ? this.translationFunction(translationKey, parsedSubstitutions)
                 : this.translationFunction(translationKey);

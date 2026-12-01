@@ -2,6 +2,7 @@ import { CHECKED_DATA_ATTRIBUTE, TRANSLATION_ATTRIBUTE } from "../common/constan
 import { type Profile, Timeline, type Tweet, getColorScheme, onColorSchemeChange } from "twi-ext";
 import { analyzeProfileProps, analyzeTombstoneProps, analyzeTweetProps } from "./propsAnalyzer";
 import { generateMessageDataForProfile, generateMessageDataForTweet } from "./messageDataGenerator";
+import { generateMessageDataForXwebProfile, generateMessageDataForXwebTweet } from "./xwebMessageDataGenerator";
 import { SbsMessageWrapper } from "./sbsMessageWrapper";
 import type { Settings } from "../../types/common/settings";
 import { TombstoneParser } from "./parser/tombstoneParser";
@@ -26,11 +27,23 @@ class Core {
 
         const timeline = new Timeline();
         timeline.onNewTweet((tweet) => {
+            if (tweet.data.client === "xweb") {
+                this.checkXwebTweet(tweet);
+
+                return;
+            }
+
             this.checkTweet(tweet);
             this.timelineObserverCallback();
         });
 
         timeline.onNewProfile((profile) => {
+            if (profile.data.client === "xweb") {
+                this.checkXwebProfile(profile);
+
+                return;
+            }
+
             this.checkProfile(profile);
         });
 
@@ -95,6 +108,38 @@ class Core {
 
         const insertionPosition = tweet.metadata.isFocalMode ? "afterend" : "beforebegin";
         sbsMessageWrapper.insertAdjacentElement(landmarkElement, insertionPosition);
+    }
+
+    private checkXwebTweet(tweet: Tweet): void {
+        const { data } = tweet;
+        if (data.client !== "xweb") return;
+        if (!data.metadata.isPostedByCurrentUser && !this.settings.enableForOtherUsersTweets) return;
+
+        const messageData = generateMessageDataForXwebTweet(tweet, data, this.onMessageCallback, this.settings);
+        if (!messageData) return;
+
+        if (!data.metadata.isFocalMode && this.settings.enableCompactMode) {
+            tweet.element.dataset["sbCompactMode"] = messageData.isAlert ? "red" : "green";
+
+            return;
+        }
+
+        new SbsMessageWrapper(messageData).insertAdjacentElement(tweet.element, "beforeend");
+    }
+
+    private checkXwebProfile(profile: Profile): void {
+        const { data } = profile;
+        if (data.client !== "xweb") return;
+        if (!data.isLoggedInUser && !this.settings.enableForOtherUsersProfiles) return;
+
+        const messageData = generateMessageDataForXwebProfile(data, this.onMessageCallback, this.settings);
+        const container = document.querySelector("main h1")?.parentElement;
+        if (!messageData || !container) return;
+
+        const sbsMessageWrapper = new SbsMessageWrapper(messageData);
+        this.previousMessageWrapper?.remove();
+        this.previousMessageWrapper = sbsMessageWrapper;
+        sbsMessageWrapper.insertAdjacentElement(container, "beforeend");
     }
 
     private necromancer(tombstone: HTMLElement): void {
