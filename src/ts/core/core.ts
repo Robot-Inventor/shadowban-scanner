@@ -124,7 +124,16 @@ class Core {
             return;
         }
 
-        new SbsMessageWrapper(messageData).insertAdjacentElement(tweet.element, "beforeend");
+        const landmarkElement = data.metadata.isFocalMode
+            ? tweet.element.querySelector("[role='group']:has([data-engagement-action])")?.parentElement
+            : tweet.element.querySelector(".\\@container");
+
+        const sbsMessageWrapper = new SbsMessageWrapper(messageData);
+        if (landmarkElement && landmarkElement !== tweet.element) {
+            sbsMessageWrapper.insertAdjacentElement(landmarkElement, "beforebegin");
+        } else {
+            sbsMessageWrapper.insertAdjacentElement(tweet.element, "beforeend");
+        }
     }
 
     private checkXwebProfile(profile: Profile): void {
