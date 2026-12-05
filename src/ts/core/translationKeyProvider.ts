@@ -2,6 +2,7 @@ import type { ProfileAnalysisResult, TweetAnalysisResult } from "./propsAnalyzer
 import type { SbsMessageWrapperOptionsForProfiles, SbsMessageWrapperOptionsForTweets } from "./sbsMessageWrapper";
 import type { SbsMessageDetails } from "../components/sbsMessage";
 import type { TranslationKey } from "../../types/common/translator";
+import type { XwebUserProps } from "twi-ext";
 
 const summarizeForTweet = (analyzer: TweetAnalysisResult): TranslationKey => {
     if (analyzer.user.withheldInCountries.length) return "accountIsBlockedInSomeCountries";
@@ -116,4 +117,15 @@ const getTranslationKeyFromTweetAnalyzer = (
     };
 };
 
-export { getTranslationKeyFromProfileAnalyzer, getTranslationKeyFromTweetAnalyzer };
+const getXwebWithheldDetail = (user: XwebUserProps | undefined): SbsMessageDetails[number] | null => {
+    const countries = user?.withheld_in_countries;
+    if (typeof countries === "undefined") return null;
+    if (!countries?.length) return "accountIsNotWithheldInCountries";
+
+    return {
+        messageName: "accountIsWithheldInCountries",
+        substitutions: formatCountryList(countries)
+    };
+};
+
+export { getTranslationKeyFromProfileAnalyzer, getTranslationKeyFromTweetAnalyzer, getXwebWithheldDetail };

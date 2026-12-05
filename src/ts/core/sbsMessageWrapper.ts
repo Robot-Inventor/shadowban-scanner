@@ -9,6 +9,7 @@ interface SbsMessageWrapperOptionsBase {
     summary: TranslationKey;
     details: SbsMessageDetails;
     notes: TranslationKey[];
+    warning?: TranslationKey;
 
     isAlert: boolean;
     isExpanded: boolean;
@@ -21,6 +22,7 @@ interface SbsMessageWrapperOptionsBase {
 }
 
 interface SbsMessageWrapperOptionsForTweets extends SbsMessageWrapperOptionsBase {
+    isFocalMode?: boolean;
     type: "tweet";
     tweet: Tweet;
 }
@@ -44,6 +46,11 @@ class SbsMessageWrapper {
 
         sbsMessage.details = options.details;
         sbsMessage.notes = options.notes;
+
+        if (options.warning) {
+            sbsMessage.warning = options.warning;
+        }
+
         sbsMessage.isExpanded = options.isExpanded;
         sbsMessage.isTweetButtonShown = options.isTweetButtonShown;
         sbsMessage.isNoteShown = options.isNoteShown;
@@ -52,7 +59,7 @@ class SbsMessageWrapper {
 
         if (options.type === "tweet") {
             this.tweet = options.tweet;
-            sbsMessage.isFocalMode = options.tweet.metadata.isFocalMode;
+            sbsMessage.isFocalMode = options.isFocalMode ?? options.tweet.metadata.isFocalMode;
         }
 
         sbsMessage.setAttribute(SHADOW_TRANSLATION_ATTRIBUTE, "");
@@ -71,8 +78,7 @@ class SbsMessageWrapper {
             "[data-testid='UserName'] div:first-child span"
         ].join(",");
 
-        const text = document.querySelector(TEXT_SELECTOR);
-        if (!text) throw new Error("Failed to get user name span of post");
+        const text = document.querySelector(TEXT_SELECTOR) ?? document.querySelector("main") ?? document.body;
 
         const { color } = getComputedStyle(text);
 
