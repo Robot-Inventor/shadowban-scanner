@@ -1,8 +1,8 @@
 {
     "languageCode": "en",
     "url": "https://shadowban-scanner.roboin.io/en/",
-    "title": "Shadowban Scanner for Twitter / X",
-    "description": "Check X (Twitter) shadowbans and sensitive-content flags for free. Shadowban Scanner is a browser extension that lets you check shadowbans, sensitive-content flags, age restrictions, and country blocks on X without visiting external websites.",
+    "title": "Shadowban Scanner - Free, Up-to-Date Shadowban Checker",
+    "description": "Shadowban Scanner is a free tool that lets you check shadowbans, sensitive-content flags on individual posts, age restrictions, and country blocks without leaving X (Twitter).",
     "ogImage": "https://shadowban-scanner.roboin.io/image/ogp_en.png",
     "topImage": "/image/top-en.svg",
     "userCountSurpassed": "{{count, number}}+ Users 🎉",

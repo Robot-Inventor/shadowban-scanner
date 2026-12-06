@@ -1,8 +1,8 @@
 {
     "languageCode": "ja",
     "url": "https://shadowban-scanner.roboin.io/ja/",
-    "title": "Shadowban Scanner for Twitter / X",
-    "description": "X（Twitter）のシャドウバンやセンシティブ判定を無料でチェック。Shadowban Scannerは、外部サイトに移動せずにシャドウバン、センシティブ判定、年齢制限、国別ブロックをX上で確認できるブラウザー拡張機能です。",
+    "title": "Shadowban Scanner - 無料で最新のシャドウバンチェッカー",
+    "description": "Shadowban Scannerは、X（Twitter）の画面を離れずにシャドウバンや投稿ごとのセンシティブ判定、年齢制限、国別のブロックをチェックできる無料のツールです。",
     "ogImage": "https://shadowban-scanner.roboin.io/image/ogp_ja.png",
     "topImage": "/image/top-ja.svg",
     "userCountSurpassed": "{{count, number}}ユーザー突破 🎉",

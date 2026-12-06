@@ -1,8 +1,8 @@
 {
     "languageCode": "id",
     "url": "https://shadowban-scanner.roboin.io/id/",
-    "title": "Shadowban Scanner untuk Twitter / X",
-    "description": "Periksa shadowban dan label konten sensitif di X (Twitter) secara gratis. Shadowban Scanner adalah ekstensi peramban yang memungkinkan Anda memeriksa shadowban, label konten sensitif, batasan usia, dan pemblokiran berdasarkan negara di X tanpa mengunjungi situs web eksternal.",
+    "title": "Shadowban Scanner - Pemeriksa shadowban gratis dan terbaru",
+    "description": "Shadowban Scanner adalah alat gratis yang memungkinkan Anda memeriksa shadowban, label konten sensitif pada setiap postingan, batasan usia, dan pemblokiran berdasarkan negara tanpa meninggalkan layar X (Twitter).",
     "ogImage": "https://shadowban-scanner.roboin.io/image/ogp_en.png",
     "topImage": "/image/top-en.svg",
     "userCountSurpassed": "{{count, number}}+ Pengguna 🎉",

@@ -1,8 +1,8 @@
 {
     "languageCode": "pt",
     "url": "https://shadowban-scanner.roboin.io/pt/",
-    "title": "Shadowban Scanner para Twitter / X",
-    "description": "Verifique gratuitamente shadowbans e marcações de conteúdo sensível no X (Twitter). O Shadowban Scanner é uma extensão de navegador que permite verificar shadowbans, marcações de conteúdo sensível, restrições de idade e bloqueios por país no X sem acessar sites externos.",
+    "title": "Shadowban Scanner - Verificador de shadowbans gratuito e atualizado",
+    "description": "O Shadowban Scanner é uma ferramenta gratuita que permite verificar shadowbans, marcações de conteúdo sensível em cada publicação, restrições de idade e bloqueios por país sem sair da tela do X (Twitter).",
     "ogImage": "https://shadowban-scanner.roboin.io/image/ogp_en.png",
     "topImage": "/image/top-en.svg",
     "userCountSurpassed": "{{count, number}}+ Usuários 🎉",
