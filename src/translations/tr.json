@@ -1,8 +1,8 @@
 {
     "languageCode": "tr",
     "url": "https://shadowban-scanner.roboin.io/tr/",
-    "title": "Shadowban Scanner for Twitter / X",
-    "description": "X (Twitter) üzerindeki shadowban'leri ve hassas içerik etiketlerini ücretsiz olarak kontrol edin. Shadowban Scanner, harici web sitelerine gitmeden X üzerindeki shadowban'leri, hassas içerik etiketlerini, yaş sınırlamalarını ve ülke engellerini kontrol etmenizi sağlayan bir tarayıcı uzantısıdır.",
+    "title": "Shadowban Scanner - Ücretsiz ve güncel shadowban kontrol aracı",
+    "description": "Shadowban Scanner, X (Twitter) ekranından ayrılmadan shadowban'leri, gönderi düzeyindeki hassas içerik etiketlerini, yaş kısıtlamalarını ve ülke engellerini kontrol etmenizi sağlayan ücretsiz bir araçtır.",
     "ogImage": "https://shadowban-scanner.roboin.io/image/ogp_en.png",
     "topImage": "/image/top-en.svg",
     "userCountSurpassed": "{{count, number}}+ Kullanıcı 🎉",
