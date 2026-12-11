@@ -24,11 +24,11 @@
     "lint": "oxlint src script rspack.config.ts && knip && node ./script/addonsLinter.ts",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "build": "cross-env NODE_ENV=production npx rspack build",
-    "dev": "cross-env NODE_ENV=development npx rspack build --watch",
-    "ci:build": "cross-env NODE_ENV=production npx rspack build --env updateUserScripts",
+    "build": "cross-env NODE_ENV=production bunx rspack build",
+    "dev": "cross-env NODE_ENV=development bunx rspack build --watch",
+    "ci:build": "cross-env NODE_ENV=production bunx rspack build --env updateUserScripts",
     "package": "node ./script/package.ts",
-    "version": "npm run package && git add .",
+    "version": "bun run package && git add .",
     "prepare": "ts-patch install && typia patch"
   },
   "dependencies": {

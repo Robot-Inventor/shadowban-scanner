@@ -28,7 +28,7 @@ const main = async (): Promise<void> => {
 
     // oxlint-disable-next-line no-console
     console.log("Building...");
-    execSync("npm run build");
+    execSync("bun run build");
 
     // oxlint-disable-next-line no-console
     console.log("Linting for Firefox...");

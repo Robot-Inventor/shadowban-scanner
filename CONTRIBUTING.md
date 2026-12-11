@@ -25,18 +25,18 @@ If you plan to create a pull request to add a feature, please create an issue fi
 
 Changes that may violate user privacy, or result in user accounts being locked or suspended, will not be accepted. This includes, but is not limited to, accessing X's internal APIs or connecting to external services.
 
-This project uses Node.js and npm. To develop, follow these steps:
+This project uses Bun. To develop, follow these steps:
 
 1. Clone the repository
-2. Run `npm install`
+2. Run `bun install`
 
 Additionally, this project provides the following commands:
 
-- `npm run build`: Run the build process
-- `npm run dev`: Monitor file changes and auto-build
-- `npm run lint`: Check code style
-- `npm run format`: Format the code style
-- `npm run package`: Create a package (ZIP file) of the extension
+- `bun run build`: Run the build process
+- `bun run dev`: Monitor file changes and auto-build
+- `bun run lint`: Check code style
+- `bun run format`: Format the code style
+- `bun run package`: Create a package (ZIP file) of the extension
 
 Before submitting a pull request, please ensure the following:
 
