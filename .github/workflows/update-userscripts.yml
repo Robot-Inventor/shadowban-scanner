@@ -17,7 +17,7 @@ jobs:
             - uses: oven-sh/setup-bun@v2
 
             - run: bun install --frozen-lockfile
-            - run: npm run ci:build
+            - run: bun run ci:build
 
             - uses: peter-evans/create-pull-request@v8
               with:
