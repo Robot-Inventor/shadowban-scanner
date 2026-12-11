@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import { glob } from "glob";
-import { json } from "typia";
 import packagejson from "../package.json" with { type: "json" };
 import path from "node:path";
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
 
 // oxlint-disable-next-line no-console
 console.log("Adding userScript comments...");
@@ -17,11 +19,14 @@ for (const userScript of userScriptFiles) {
         new Intl.DisplayNames([formattedLanguageCode], { type: "language" }).of(formattedLanguageCode) ??
         formattedLanguageCode;
 
-    const localizedMessages = json.isParse<{ manifest_description: { message: string } }>(
+    const parsedMessages: unknown = JSON.parse(
         fs.readFileSync(`./src/_locales/${languageCode}/messages.json`, "utf-8")
     );
 
-    if (!localizedMessages) {
+    const manifestDescription = isRecord(parsedMessages) ? parsedMessages["manifest_description"] : null;
+    const description = isRecord(manifestDescription) ? manifestDescription["message"] : null;
+
+    if (typeof description !== "string") {
         throw new Error(`Invalid localized messages for ${languageCode}`);
     }
 
@@ -30,7 +35,7 @@ for (const userScript of userScriptFiles) {
 // @name         Shadowban Scanner (${languageName})
 // @namespace    https://github.com/Robot-Inventor/shadowban-scanner/
 // @version      ${packagejson.version}
-// @description  ${localizedMessages.manifest_description.message}
+// @description  ${description}
 // @author       Robot-Inventor (ろぼいん / @keita_roboin)
 // @match        https://*.twitter.com/*
 // @match        https://*.x.com/*
