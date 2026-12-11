@@ -123,12 +123,12 @@ class RunCommandsPlugin {
                     if (err) {
                         // oxlint-disable-next-line no-console
                         console.error(`Error: ${err.message}`);
+                        callback(err);
                     } else {
                         // oxlint-disable-next-line no-console
                         console.log(stdout);
+                        callback();
                     }
-
-                    callback();
                 });
             } else {
                 callback();
