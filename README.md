@@ -92,8 +92,8 @@ The website is available in multiple languages. The translations are stored in t
 The website is built using webpack. To start the development server, run the following commands:
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 The website will be available at [http://localhost:8080](http://localhost:8080).
