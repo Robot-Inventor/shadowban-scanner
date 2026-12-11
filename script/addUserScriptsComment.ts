@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import { glob } from "glob";
 import packagejson from "../package.json" with { type: "json" };
 import path from "node:path";
 
@@ -8,7 +7,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 // oxlint-disable-next-line no-console
 console.log("Adding userScript comments...");
-const userScriptFiles = glob.sync("./userScript/*.user.js");
+const userScriptFiles = fs
+    .readdirSync("userScript")
+    .filter((fileName) => fileName.endsWith(".user.js"))
+    .map((fileName) => `userScript/${fileName}`);
 
 for (const userScript of userScriptFiles) {
     const scriptString = fs.readFileSync(userScript, "utf-8");
@@ -40,14 +42,8 @@ for (const userScript of userScriptFiles) {
 // @match        https://*.twitter.com/*
 // @match        https://*.x.com/*
 // @icon         https://raw.githubusercontent.com/Robot-Inventor/shadowban-scanner/main/src/image/icon128.png
-// @downloadURL  https://raw.githubusercontent.com/Robot-Inventor/shadowban-scanner/main/${userScript.replaceAll(
-        "\\",
-        "/"
-    )}
-// @updateURL    https://raw.githubusercontent.com/Robot-Inventor/shadowban-scanner/main/${userScript.replaceAll(
-        "\\",
-        "/"
-    )}
+// @downloadURL  https://raw.githubusercontent.com/Robot-Inventor/shadowban-scanner/main/${userScript}
+// @updateURL    https://raw.githubusercontent.com/Robot-Inventor/shadowban-scanner/main/${userScript}
 // @grant        none
 // ==/UserScript==
 `.trim();

@@ -10,11 +10,15 @@ import LicensePlugin from "webpack-license-plugin";
 import UnPluginTypia from "@typia/unplugin/rspack";
 import { defineConfig } from "@rspack/cli";
 import { exec } from "node:child_process";
-import { glob } from "glob";
 import path from "node:path";
+import { readdirSync } from "node:fs";
 import { watch } from "chokidar";
 
-const userScripts = glob.sync("./src/ts/userScript/*.user.ts");
+const userScriptDir = "src/ts/userScript";
+const userScripts = readdirSync(userScriptDir)
+    .filter((fileName) => fileName.endsWith(".user.ts"))
+    .map((fileName) => `${userScriptDir}/${fileName}`);
+
 const userScriptEntries: Record<string, string> = {};
 for (const userScript of userScripts) {
     const key = `../userScript/${path.basename(userScript, ".ts")}.js`;
