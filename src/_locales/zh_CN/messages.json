@@ -80,6 +80,9 @@
     "falsePositivesAndFalseNegativesOccur": {
         "message": "Shadowban Scanner 和其他类似功能的工具一样，可能会产生误判的情况。有关扩展运作方式的详细信息，请参考<a href=\"https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/en/about-shadowban.md\" target=\"blank\">这里</a>。"
     },
+    "openProfileForDetailedAccountStatus": {
+        "message": "※此账户的部分信息不足。打开个人资料页面即可查看准确判定。"
+    },
     "translatedByAI": {
         "message": "",
         "description": "This field is used if the translation was done by AI. Otherwise, set this field to an empty string. Example sentence: \"Translated from Japanese to <language name> by AI. Please notify <a href=\\\"https://x.com/keita_roboin\\\" target=\\\"_blank\\\">@keita_roboin</a>'s DM or <a href=\\\"https://github.com/Robot-Inventor/shadowban-scanner/\\\" target=\\\"_blank\\\">GitHub repository</a> if there are any unnatural points.\""

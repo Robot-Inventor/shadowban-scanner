@@ -12,7 +12,7 @@
         "css-loader": "^7.0.0",
         "lit": "^3.0.2",
         "style-loader": "^4.0.0",
-        "twi-ext": "^1.0.0",
+        "twi-ext": "^1.3.3",
         "typescript": "^6.0.0",
         "web-ext": "^10.0.0",
         "webextension-polyfill": "^0.12.0",
@@ -1436,7 +1436,7 @@
 
     "tslib": ["tslib@2.9.1", "", {}, "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="],
 
-    "twi-ext": ["twi-ext@1.2.2", "", { "dependencies": { "async-query": "^3.0.6", "typia": "^12.2.1" } }, "sha512-cUCO32KLyyD2qEzWe3XsFtSd2exLrfu0TwuafEYlpelzvAl3ZboI5dGqrDilZz8ybLeoK0DdQVYhHItClJxzsQ=="],
+    "twi-ext": ["twi-ext@1.3.3", "", { "dependencies": { "async-query": "^3.0.6", "typia": "^12.2.1" } }, "sha512-1cMWBRvLP9zYVbyZ5GsP7fxPUqDf6n01JDeilRpNkIYFgFFrLgyyVAOusUEUSNqVtfCRsw3jVfcMo+nohA6Nxg=="],
 
     "type-check": ["type-check@0.4.0", "", { "dependencies": { "prelude-ls": "^1.2.1" } }, "sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew=="],
 
