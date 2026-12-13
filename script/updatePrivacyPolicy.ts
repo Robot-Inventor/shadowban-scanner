@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import { glob } from "glob";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null && !Array.isArray(value);
@@ -9,7 +8,7 @@ const END_MARKER = "<!-- PRIVACY_POLICY_TEXT_END -->";
 
 // oxlint-disable-next-line no-console
 console.log("Updating privacy policy...");
-const files = glob.sync("./README*.md");
+const files = fs.readdirSync(".").filter((fileName) => fileName.startsWith("README") && fileName.endsWith(".md"));
 
 for (const file of files) {
     const readmeText = fs.readFileSync(file, "utf8");
