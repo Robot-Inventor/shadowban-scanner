@@ -1,5 +1,5 @@
 import { CHECKED_DATA_ATTRIBUTE, TRANSLATION_ATTRIBUTE } from "../common/constants";
-import { type Profile, Timeline, type Tweet, getColorScheme, onColorSchemeChange } from "twi-ext";
+import { type Profile, Timeline, type Tweet, type XwebTweetData, getColorScheme, onColorSchemeChange } from "twi-ext";
 import { analyzeProfileProps, analyzeTombstoneProps, analyzeTweetProps } from "./propsAnalyzer";
 import { generateMessageDataForProfile, generateMessageDataForTweet } from "./messageDataGenerator";
 import { generateMessageDataForXwebProfile, generateMessageDataForXwebTweet } from "./xwebMessageDataGenerator";
@@ -27,8 +27,9 @@ class Core {
 
         const timeline = new Timeline();
         timeline.onNewTweet((tweet) => {
-            if (tweet.data.client === "xweb") {
-                this.checkXwebTweet(tweet);
+            const { data } = tweet;
+            if (data.client === "xweb") {
+                this.checkXwebTweet(tweet, data);
 
                 return;
             }
@@ -110,9 +111,7 @@ class Core {
         sbsMessageWrapper.insertAdjacentElement(landmarkElement, insertionPosition);
     }
 
-    private checkXwebTweet(tweet: Tweet): void {
-        const { data } = tweet;
-        if (data.client !== "xweb") return;
+    private checkXwebTweet(tweet: Tweet, data: XwebTweetData): void {
         if (!data.metadata.isPostedByCurrentUser && !this.settings.enableForOtherUsersTweets) return;
 
         const messageData = generateMessageDataForXwebTweet(tweet, data, this.onMessageCallback, this.settings);
