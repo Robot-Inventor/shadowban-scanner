@@ -65,5 +65,9 @@
     "cancel": "रद्द करें",
     "continueAnyway": "फिर भी आगे बढ़ें",
     "smartphonesAreNotSupported": "स्मार्टफोन पर समर्थित नहीं है",
-    "smartphonesAreNotSupportedDescription": "तकनीकी कारणों से, Shadowban Scanner केवल PC ब्राउज़र और Firefox, Edge, Vivaldi तथा Kiwi Browser के Android संस्करणों पर उपलब्ध है।"
+    "smartphonesAreNotSupportedDescription": "तकनीकी कारणों से, Shadowban Scanner केवल PC ब्राउज़र और Firefox, Edge, Vivaldi तथा Kiwi Browser के Android संस्करणों पर उपलब्ध है।",
+    "notFoundTitle": "पृष्ठ नहीं मिला - Shadowban Scanner",
+    "notFoundDescription": "आप जिस पृष्ठ की तलाश कर रहे हैं वह नहीं मिल सका। संभव है कि पृष्ठ स्थानांतरित या हटा दिया गया हो। कृपया URL जाँचें या मुख्य पृष्ठ पर वापस जाएँ।",
+    "notFoundHeading": "पृष्ठ नहीं मिला",
+    "notFoundBackToTop": "मुख्य पृष्ठ पर वापस जाएँ"
 }

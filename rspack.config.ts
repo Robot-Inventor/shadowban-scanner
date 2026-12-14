@@ -16,7 +16,8 @@ const config = defineConfig({
     devtool: isProduction ? false : "source-map",
     entry: {
         "js/script.js": "./src/ts/script.ts",
-        "js/redirect.js": "./src/ts/redirect.ts"
+        "js/redirect.js": "./src/ts/redirect.ts",
+        "js/404.js": "./src/ts/404.ts"
     },
     output: {
         filename: (pathData) => `js/${pathData.chunk?.name}.js?${pathData.contentHash}`,
@@ -103,6 +104,13 @@ const config = defineConfig({
             filename: "./download/index.html",
             minify: true,
             chunks: ["js/redirect.js"]
+        }),
+        new HtmlRspackPlugin({
+            template: "./src/html/404.html",
+            filename: "./404.html",
+            minify: true,
+            chunks: ["js/404.js"],
+            publicPath: "/"
         }),
         new HtmlRspackPlugin({
             template: "./src/html/index.html",

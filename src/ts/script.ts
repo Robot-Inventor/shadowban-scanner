@@ -6,20 +6,10 @@ import {
     NUMBER_OF_USERS,
     SUPPORTED_MOBILE_BROWSERS
 } from "./constants";
+import { applyTranslations, initI18next, isCrawler } from "./i18n";
 import { detectBrowser, getExtensionStoreLink } from "./util";
 import i18next, { changeLanguage, t as translate } from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import Swal from "sweetalert2";
-import { isNonEmptyArray } from "@robot-inventor/ts-utils";
-import translationEn from "../translations/en.json";
-import translationEs from "../translations/es.json";
-import translationHi from "../translations/hi.json";
-import translationId from "../translations/id.json";
-// oxlint-disable-next-line import/max-dependencies
-import translationJa from "../translations/ja.json";
-import translationPt from "../translations/pt.json";
-import translationTh from "../translations/th.json";
-import translationTr from "../translations/tr.json";
 
 declare global {
     interface Window {
@@ -28,15 +18,6 @@ declare global {
         };
     }
 }
-
-const isCrawler = (): boolean => {
-    const crawlerUserAgents = ["googlebot", "bingbot", "google-inspectiontool", "y!j", "yahoo!"] as const;
-    const result = crawlerUserAgents.some((crawlerUserAgent) =>
-        navigator.userAgent.toLowerCase().includes(crawlerUserAgent)
-    );
-
-    return result;
-};
 
 const getDownloadText = (browser: BrowserType): string => {
     switch (browser) {
@@ -168,22 +149,7 @@ const onLanguageChanged = (): void => {
         history.replaceState(null, "", `/${i18next.language}/`);
     }
 
-    document.documentElement.lang = i18next.language;
-
-    const translationTargets = document.querySelectorAll("[data-translation]");
-    translationTargets.forEach((target) => {
-        const key = target.getAttribute("data-translation");
-        if (!key) {
-            throw new Error("data-translation attribute is not set.");
-        }
-
-        const targetAttribute = target.getAttribute("data-translation-attribute");
-        if (targetAttribute) {
-            target.setAttribute(targetAttribute, translate(key));
-        } else {
-            target.innerHTML = translate(key);
-        }
-    });
+    applyTranslations();
 
     void initializeDownloadButtons();
 
@@ -221,74 +187,7 @@ const initializeLanguageSwitcher = (): void => {
 };
 
 const main = async (): Promise<void> => {
-    // i18next expects a mutable array
-    // oxlint-disable-next-line roboin/require-as-const
-    const languageDetectionOrderDefault = [
-        "querystring",
-        "cookie",
-        "localStorage",
-        "sessionStorage",
-        "navigator",
-        "htmlTag",
-        "path",
-        "subdomain"
-    ];
-
-    // i18next expects a mutable array
-    // oxlint-disable-next-line roboin/require-as-const
-    const languageDetectionOrderCrawler = [
-        "querystring",
-        "path",
-        "cookie",
-        "localStorage",
-        "sessionStorage",
-        "navigator",
-        "htmlTag",
-        "subdomain",
-        "cookie",
-        "localStorage",
-        "sessionStorage"
-    ];
-
-    // oxlint-disable-next-line import-x/no-named-as-default-member
-    await i18next.use(LanguageDetector).init({
-        detection: {
-            convertDetectedLanguage: (lng) => {
-                const splitLng = lng.split("-");
-
-                return isNonEmptyArray(splitLng) ? splitLng[0] : lng;
-            },
-            order: isCrawler() ? languageDetectionOrderCrawler : languageDetectionOrderDefault
-        },
-        fallbackLng: "en",
-        resources: {
-            en: {
-                translation: { ...translationEn }
-            },
-            es: {
-                translation: { ...translationEs }
-            },
-            hi: {
-                translation: { ...translationHi }
-            },
-            id: {
-                translation: { ...translationId }
-            },
-            ja: {
-                translation: { ...translationJa }
-            },
-            pt: {
-                translation: { ...translationPt }
-            },
-            th: {
-                translation: { ...translationTh }
-            },
-            tr: {
-                translation: { ...translationTr }
-            }
-        },
-        supportedLngs: ["en", "ja", "es", "pt", "tr", "th", "id", "hi"]
-    });
+    await initI18next();
 
     onLanguageChanged();
     i18next.on("languageChanged", onLanguageChanged);

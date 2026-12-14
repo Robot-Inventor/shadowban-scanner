@@ -1,0 +1,38 @@
+#not_found_section {
+    min-height: calc(100vh - var(--header-height));
+    padding: 3rem;
+    background: radial-gradient(circle at center bottom, #404ad2, #040912 30%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#not_found_code {
+    font-size: max(20vmin, 8rem);
+    font-weight: 800;
+    line-height: 120%;
+}
+
+#not_found_heading {
+    font-size: max(5vmin, 2rem);
+    font-weight: 800;
+    line-height: 120%;
+    margin-bottom: 1rem;
+}
+
+#not_found_message {
+    color: var(--gray-text);
+    font-weight: 500;
+    line-height: 160%;
+    max-width: 40rem;
+    margin-bottom: 3rem;
+}
+
+header > a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}

@@ -65,5 +65,9 @@
     "cancel": "İptal",
     "continueAnyway": "Yine de devam et",
     "smartphonesAreNotSupported": "Akıllı telefonlarda desteklenmiyor",
-    "smartphonesAreNotSupportedDescription": "Teknik nedenlerle Shadowban Scanner yalnızca PC tarayıcılarında ve Firefox, Edge, Vivaldi ile Kiwi Browser'ın Android sürümlerinde kullanılabilir."
+    "smartphonesAreNotSupportedDescription": "Teknik nedenlerle Shadowban Scanner yalnızca PC tarayıcılarında ve Firefox, Edge, Vivaldi ile Kiwi Browser'ın Android sürümlerinde kullanılabilir.",
+    "notFoundTitle": "Sayfa bulunamadı - Shadowban Scanner",
+    "notFoundDescription": "Aradığınız sayfa bulunamadı. Sayfa taşınmış veya silinmiş olabilir. URL'yi kontrol edin veya ana sayfaya dönün.",
+    "notFoundHeading": "Sayfa bulunamadı",
+    "notFoundBackToTop": "Ana sayfaya dön"
 }

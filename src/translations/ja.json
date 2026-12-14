@@ -65,5 +65,9 @@
     "cancel": "キャンセル",
     "continueAnyway": "とにかく続行する",
     "smartphonesAreNotSupported": "スマートフォンには対応していません",
-    "smartphonesAreNotSupportedDescription": "Shadowban Scannerは技術的な理由により、PCのブラウザーとFirefox、Edge、VivaldiおよびKiwi BrowserのAndroid版でのみ利用できます。"
+    "smartphonesAreNotSupportedDescription": "Shadowban Scannerは技術的な理由により、PCのブラウザーとFirefox、Edge、VivaldiおよびKiwi BrowserのAndroid版でのみ利用できます。",
+    "notFoundTitle": "ページが見つかりません - Shadowban Scanner",
+    "notFoundDescription": "お探しのページが見つかりませんでした。ページが移動または削除された可能性があります。URLをご確認いただくか、トップページへお戻りください。",
+    "notFoundHeading": "ページが見つかりません",
+    "notFoundBackToTop": "トップページへ戻る"
 }

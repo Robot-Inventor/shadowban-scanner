@@ -65,5 +65,9 @@
     "cancel": "Batal",
     "continueAnyway": "Lanjutkan saja",
     "smartphonesAreNotSupported": "Tidak didukung di smartphone",
-    "smartphonesAreNotSupportedDescription": "Karena alasan teknis, Shadowban Scanner hanya tersedia untuk peramban PC dan versi Android dari Firefox, Edge, Vivaldi, serta Kiwi Browser."
+    "smartphonesAreNotSupportedDescription": "Karena alasan teknis, Shadowban Scanner hanya tersedia untuk peramban PC dan versi Android dari Firefox, Edge, Vivaldi, serta Kiwi Browser.",
+    "notFoundTitle": "Halaman tidak ditemukan - Shadowban Scanner",
+    "notFoundDescription": "Halaman yang Anda cari tidak dapat ditemukan. Halaman tersebut mungkin telah dipindahkan atau dihapus. Silakan periksa URL atau kembali ke halaman utama.",
+    "notFoundHeading": "Halaman tidak ditemukan",
+    "notFoundBackToTop": "Kembali ke halaman utama"
 }
