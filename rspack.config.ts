@@ -7,10 +7,10 @@ import {
 } from "@rspack/core";
 import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
 import LicensePlugin from "webpack-license-plugin";
-import UnPluginTypia from "@typia/unplugin/rspack";
 import { defineConfig } from "@rspack/cli";
 import { exec } from "node:child_process";
 import path from "node:path";
+import { precompile } from "@ark/aot/unplugin";
 import { readdirSync } from "node:fs";
 import { watch } from "chokidar";
 
@@ -280,9 +280,9 @@ const config = defineConfig((env) => ({
             includeNoticeText: true
         }),
         new ForkTsCheckerWebpackPlugin(),
-        // oxlint-disable-next-line new-cap
-        UnPluginTypia({
-            cache: true
+        precompile.rspack({
+            // Rspack 2.3 rejects rebuildModule after finishMake, which pruning calls in finishModules.
+            prune: false
         })
     ]
 }));

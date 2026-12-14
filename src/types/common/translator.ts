@@ -1,5 +1,5 @@
 import type enTranslation from "../../_locales/en/messages.json";
-import { json } from "typia";
+import { type } from "arktype";
 
 type TranslationData = typeof enTranslation;
 type TranslationKey = keyof TranslationData;
@@ -8,6 +8,13 @@ type TranslationFunction = (messageName: TranslationKey, substitutions?: string 
 // oxlint-disable-next-line no-magic-numbers
 type TranslationSubstitutions = Parameters<TranslationFunction>[1];
 
-const parseTranslationSubstitutions = json.createIsParse<TranslationSubstitutions>();
+const parseTranslationSubstitutionsSchema = type("string.json.parse").to("string | string[]");
+
+const parseTranslationSubstitutions = (value: string): TranslationSubstitutions => {
+    const parsed = parseTranslationSubstitutionsSchema(value);
+    if (parsed instanceof type.errors) return;
+
+    return parsed;
+};
 
 export { type TranslationData, type TranslationKey, type TranslationFunction, parseTranslationSubstitutions };
