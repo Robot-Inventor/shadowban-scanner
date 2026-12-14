@@ -1,3 +1,4 @@
+/* oxlint-disable max-lines */
 // oxlint-disable-next-line import-x/no-unassigned-import
 import "@material/web/button/filled-button";
 import { LitElement, type PropertyValues, css, html } from "lit";
@@ -8,6 +9,7 @@ import { classMap } from "lit/directives/class-map.js";
 const WARNING_TOOLTIP_FLIP_THRESHOLD_PX = 120;
 const WARNING_TOOLTIP_VIEWPORT_MARGIN_PX = 8;
 const WARNING_TOOLTIP_LIGHT_TEXT_SUM_THRESHOLD = 384;
+const RGB_CHANNEL_COUNT = 3;
 
 type SbsMessageDetails = Array<
     | TranslationKey
@@ -62,6 +64,7 @@ class SbsMessage extends LitElement {
     private isWarningTooltipDismissed = false;
 
     @state()
+    // oxlint-disable-next-line no-magic-numbers
     private warningTooltipShiftX = 0;
 
     public static override styles = css`
@@ -279,13 +282,14 @@ class SbsMessage extends LitElement {
     }
 
     private getWarningTooltipTextColor(): string {
-        const rgbValues = this.textColor.match(/\d+/g);
-        if (!rgbValues || rgbValues.length < 3) return "black";
+        const rgbValues = this.textColor.match(/\d+/gu);
+        if (!rgbValues || rgbValues.length < RGB_CHANNEL_COUNT) return "black";
 
         const brightnessSum = rgbValues
-            .slice(0, 3)
+            // oxlint-disable-next-line no-magic-numbers
+            .slice(0, RGB_CHANNEL_COUNT)
             .map((value) => Number.parseInt(value, 10))
-            .reduce((total, value) => total + value, 0);
+            .reduce((total, value) => total + value);
 
         return brightnessSum < WARNING_TOOLTIP_LIGHT_TEXT_SUM_THRESHOLD ? "white" : "black";
     }
@@ -306,6 +310,7 @@ class SbsMessage extends LitElement {
 
         const wrapperRect = wrapper.getBoundingClientRect();
         const bubbleWidth = tooltip.offsetWidth;
+        // oxlint-disable-next-line no-magic-numbers
         const desiredLeft = wrapperRect.left + wrapperRect.width / 2 - bubbleWidth / 2;
         const clampedLeft = Math.min(
             Math.max(desiredLeft, WARNING_TOOLTIP_VIEWPORT_MARGIN_PX),
@@ -314,6 +319,7 @@ class SbsMessage extends LitElement {
                 window.innerWidth - WARNING_TOOLTIP_VIEWPORT_MARGIN_PX - bubbleWidth
             )
         );
+
         this.warningTooltipShiftX = Math.round(clampedLeft - desiredLeft);
     }
 
@@ -367,7 +373,7 @@ class SbsMessage extends LitElement {
         return html`<button @click=${this.expand.bind(this)} data-sb-translation="showMore"></button>`;
     }
 
-    private getAlertIcon(): ReturnType<typeof html> {
+    private static getAlertIcon(): ReturnType<typeof html> {
         return html`
             <svg
                 class="shadowban-scanner-warning-icon"
@@ -411,7 +417,7 @@ class SbsMessage extends LitElement {
                     @keydown=${this.closeWarningTooltipOnEscape.bind(this)}
                     @focusout=${this.closeWarningTooltipOnFocusOut.bind(this)}
                 >
-                    ${this.getAlertIcon()}
+                    ${SbsMessage.getAlertIcon()}
                     <span class="shadowban-scanner-warning-name" data-sb-translation=${this.warning}></span>
                 </button>
                 <span
@@ -432,7 +438,7 @@ class SbsMessage extends LitElement {
         });
 
         return html`<div class=${warningClasses}>
-            <span class="shadowban-scanner-message-warning-icon">${this.getAlertIcon()}</span
+            <span class="shadowban-scanner-message-warning-icon">${SbsMessage.getAlertIcon()}</span
             ><span data-sb-translation=${this.warning}></span>
         </div>`;
     }
