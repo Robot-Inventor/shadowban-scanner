@@ -56,7 +56,7 @@
     "@typia/unplugin": "^12.1.1",
     "cross-env": "^10.1.0",
     "fork-ts-checker-webpack-plugin": "^9.2.4",
-    "knip": "^6.0.0",
+    "knip": "^6.56.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "ts-patch": "^4.0.0",
