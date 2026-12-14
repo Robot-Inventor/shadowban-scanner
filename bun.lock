@@ -25,7 +25,7 @@
         "@rspack/core": "^2.0.0",
         "@types/addons-linter": "^6.16.1",
         "@types/node": "^26.6.1",
-        "@types/webextension-polyfill": "^0.12.0",
+        "@types/webextension-polyfill": "^0.12.6",
         "@typia/unplugin": "^12.0.1",
         "cross-env": "^10.0.0",
         "fork-ts-checker-webpack-plugin": "^9.0.2",
