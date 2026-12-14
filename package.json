@@ -53,7 +53,7 @@
     "@types/addons-linter": "^6.16.1",
     "@types/node": "^26.6.12",
     "@types/webextension-polyfill": "^0.12.6",
-    "@typia/unplugin": "^12.0.1",
+    "@typia/unplugin": "^12.1.1",
     "cross-env": "^10.1.0",
     "fork-ts-checker-webpack-plugin": "^9.0.2",
     "knip": "^6.0.0",
