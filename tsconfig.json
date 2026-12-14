@@ -5,12 +5,7 @@
         "experimentalDecorators": true,
         "useDefineForClassFields": false,
         "rootDir": ".",
-        "types": ["node"],
-        "plugins": [
-            {
-                "transform": "typia/lib/transform"
-            }
-        ]
+        "types": ["@types/node"]
     },
     "include": ["./rspack.config.ts", "./src/**/*.ts", "./script/**/*.ts"]
 }

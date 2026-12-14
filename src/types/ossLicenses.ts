@@ -1,14 +1,15 @@
-import { createIs } from "typia";
+import { type } from "arktype";
 
-type OSSLicenses = Array<{
-    name: string;
-    version?: string;
-    repository: string;
-    source?: string;
-    license: string;
-    licenseText: string;
-}>;
+const OSSLicensesSchema = type({
+    license: "string",
+    licenseText: "string",
+    name: "string",
+    repository: "string",
+    "source?": "string | undefined",
+    "version?": "string | undefined"
+}).array();
 
-const isOSSLicenses = createIs<OSSLicenses>();
+type OSSLicenses = typeof OSSLicensesSchema.infer;
+const isOSSLicenses = OSSLicensesSchema.allows;
 
 export { type OSSLicenses, isOSSLicenses };

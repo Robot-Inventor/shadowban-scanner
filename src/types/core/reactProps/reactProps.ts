@@ -1,37 +1,39 @@
-import { createIs } from "typia";
+import { type } from "arktype";
 
-interface CellInnerDivProps {
+const cellInnerDivPropsSchema = type({
     children: {
-        _owner?: {
-            key: string;
-        };
-    };
-}
+        "_owner?": type({
+            key: "string"
+        }).or("undefined")
+    }
+});
 
-const isCellInnerDivProps = createIs<CellInnerDivProps>();
+type CellInnerDivProps = typeof cellInnerDivPropsSchema.infer;
+const isCellInnerDivProps = cellInnerDivPropsSchema.allows;
 
-interface TombstoneGrandchildMainProps {
+const tombstoneGrandchildMainPropsSchema = type({
     props: {
         entry: {
-            type: "tombstone";
             conversationPosition: {
                 /**
                  * If true, the account may be suspended.
                  * If false, the account may exist but the tweet is hidden.
                  */
-                showReplyContext?: boolean;
-            };
-        };
-    };
-}
+                "showReplyContext?": "boolean | undefined"
+            },
+            type: "'tombstone'"
+        }
+    }
+});
+
+const tombstoneGrandchildPropsSchema = type({
+    children: tombstoneGrandchildMainPropsSchema.or([tombstoneGrandchildMainPropsSchema, "...", "unknown[]"])
+});
 
 /**
  * (tombstones' cell inner div) > div > div  <- This element is the tombstone's grandchild and has detailed information.
  */
-interface TombstoneGrandchildProps {
-    children: TombstoneGrandchildMainProps | [TombstoneGrandchildMainProps, ...unknown[]];
-}
-
-const isTombstoneGrandchildProps = createIs<TombstoneGrandchildProps>();
+type TombstoneGrandchildProps = typeof tombstoneGrandchildPropsSchema.infer;
+const isTombstoneGrandchildProps = tombstoneGrandchildPropsSchema.allows;
 
 export { type CellInnerDivProps, isCellInnerDivProps, type TombstoneGrandchildProps, isTombstoneGrandchildProps };

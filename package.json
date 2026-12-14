@@ -28,12 +28,12 @@
     "dev": "cross-env NODE_ENV=development bunx rspack build --watch",
     "ci:build": "cross-env NODE_ENV=production bunx rspack build --env updateUserScripts",
     "package": "node ./script/package.ts",
-    "version": "bun run package && git add .",
-    "prepare": "ts-patch install && typia patch"
+    "version": "bun run package && git add ."
   },
   "dependencies": {
     "@material/web": "^2.0.0",
     "addons-linter": "^10.0.0",
+    "arktype": "^3.0.6",
     "chokidar": "^6.0.1",
     "colors": "^1.4.0",
     "css-loader": "^7.0.0",
@@ -46,6 +46,7 @@
     "webpack-license-plugin": "^4.4.2"
   },
   "devDependencies": {
+    "@ark/aot": "^3.0.6",
     "@robot-inventor/oxlint-config": "^2.2.1",
     "@robot-inventor/tsconfig-base": "^7.2.0",
     "@rspack/cli": "^2.3.7",
@@ -53,13 +54,10 @@
     "@types/addons-linter": "^6.16.1",
     "@types/node": "^26.6.12",
     "@types/webextension-polyfill": "^0.12.6",
-    "@typia/unplugin": "^12.1.1",
     "cross-env": "^10.1.0",
     "fork-ts-checker-webpack-plugin": "^9.2.4",
     "knip": "^6.56.0",
     "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "ts-patch": "^4.0.0",
-    "typia": "^12.2.1"
+    "oxlint": "^1.98.0"
   }
 }
