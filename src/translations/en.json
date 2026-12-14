@@ -65,5 +65,9 @@
     "cancel": "Cancel",
     "continueAnyway": "Continue anyway",
     "smartphonesAreNotSupported": "Not supported on smartphones",
-    "smartphonesAreNotSupportedDescription": "For technical reasons, Shadowban Scanner is only available for PC browsers and the Android versions of Firefox, Edge, Vivaldi, and Kiwi Browser."
+    "smartphonesAreNotSupportedDescription": "For technical reasons, Shadowban Scanner is only available for PC browsers and the Android versions of Firefox, Edge, Vivaldi, and Kiwi Browser.",
+    "notFoundTitle": "Page not found - Shadowban Scanner",
+    "notFoundDescription": "The page you are looking for could not be found. It may have been moved or deleted. Please check the URL or return to the top page.",
+    "notFoundHeading": "Page not found",
+    "notFoundBackToTop": "Back to top"
 }
