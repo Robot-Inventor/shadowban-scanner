@@ -1,4 +1,6 @@
 import type { ProfileAnalysisResult, TweetAnalysisResult } from "./propsAnalyzer";
+import type { SbsMessageDetails } from "../components/sbsMessage";
+import type { TranslationKey } from "../../types/common/translator";
 
 /* oxlint-disable sort-keys */
 const TRANSLATIONS = {
@@ -6,6 +8,7 @@ const TRANSLATIONS = {
         accountFlaggedAsSensitiveOrShadowbanned: "🚫Account flagged as sensitive or shadowbanned",
         accountNotFlaggedAsSensitive: "✅Account not flagged as sensitive",
         accountUnderGraduatedAccessShort: "🚫Account is under graduated access restrictions and may have limited reach",
+        accountHasGraduatedAccess: "✅Account has graduated access",
         sensitiveFlagOnProfileMedia: "🚫Sensitive flag on profile media",
         noSensitiveFlagOnProfileMedia: "✅No sensitive flag on profile media",
         accountBlockedInSomeCountries: "🚫Account blocked in some countries",
@@ -24,6 +27,7 @@ const TRANSLATIONS = {
         accountFlaggedAsSensitiveOrShadowbanned: "🚫アカウントにセンシティブ判定またはシャドウバンあり",
         accountNotFlaggedAsSensitive: "✅アカウントにセンシティブ判定なし",
         accountUnderGraduatedAccessShort: "🚫アカウントは段階的な利用制限とリーチ制限の対象",
+        accountHasGraduatedAccess: "✅アカウントは段階的な利用制限の対象外",
         sensitiveFlagOnProfileMedia: "🚫プロフィールのメディアにセンシティブ判定あり",
         noSensitiveFlagOnProfileMedia: "✅プロフィールのメディアにセンシティブ判定なし",
         accountBlockedInSomeCountries: "🚫アカウントをブロックしている国あり",
@@ -63,6 +67,46 @@ const getLeadingText = (
     screenName: string,
     isLoggedInUser: boolean
 ): string => accountStatusFor.replace("$1", isLoggedInUser ? `@${screenName}` : `@ ${screenName}`);
+
+const XWEB_SHARE_TEXT: Partial<Record<TranslationKey, string>> = {
+    accountDoesNotHaveGraduatedAccess: SHORT_TEMPLATE_TRANSLATIONS.accountUnderGraduatedAccessShort,
+    accountHasGraduatedAccess: SHORT_TEMPLATE_TRANSLATIONS.accountHasGraduatedAccess,
+    accountIsNotFlaggedAsSensitive: SHORT_TEMPLATE_TRANSLATIONS.accountNotFlaggedAsSensitive,
+    accountIsNotWithheldInCountries: SHORT_TEMPLATE_TRANSLATIONS.accountNotBlockedInAnyCountries,
+    accountIsShadowbannedOrFlaggedAsSensitive: SHORT_TEMPLATE_TRANSLATIONS.accountFlaggedAsSensitiveOrShadowbanned,
+    accountIsWithheldInCountries: SHORT_TEMPLATE_TRANSLATIONS.accountBlockedInSomeCountries,
+    profileContainsSensitiveMedia: SHORT_TEMPLATE_TRANSLATIONS.sensitiveFlagOnProfileMedia,
+    profileDoesNotContainSensitiveMedia: SHORT_TEMPLATE_TRANSLATIONS.noSensitiveFlagOnProfileMedia,
+    tweetIsFlaggedAsSensitive: SHORT_TEMPLATE_TRANSLATIONS.sensitiveFlagOnTweet,
+    tweetIsNotFlaggedAsSensitive: SHORT_TEMPLATE_TRANSLATIONS.noSensitiveFlagOnTweet,
+    tweetIsNotSearchable: SHORT_TEMPLATE_TRANSLATIONS.tweetMayNotBeSearchable,
+    tweetIsSearchable: SHORT_TEMPLATE_TRANSLATIONS.tweetSearchable
+};
+
+const getXwebShareTextLines = (details: SbsMessageDetails): string[] =>
+    details.map((detail) => XWEB_SHARE_TEXT[typeof detail === "string" ? detail : detail.messageName] ?? "");
+
+const generateShareTextForXwebTweet = (details: SbsMessageDetails): string =>
+    [
+        ...getXwebShareTextLines(details),
+        "",
+        SHORT_TEMPLATE_TRANSLATIONS.shadowbanScannerByRoboin,
+        SHORT_TEMPLATE_TRANSLATIONS.siteURL
+    ].join("\n");
+
+const generateShareTextForXwebProfile = (
+    details: SbsMessageDetails,
+    screenName: string,
+    isLoggedInUser: boolean | undefined
+): string =>
+    [
+        getLeadingText(SHORT_TEMPLATE_TRANSLATIONS.accountStatusFor, screenName, isLoggedInUser === true),
+        "",
+        ...getXwebShareTextLines(details),
+        "",
+        SHORT_TEMPLATE_TRANSLATIONS.shadowbanScannerByRoboin,
+        SHORT_TEMPLATE_TRANSLATIONS.siteURL
+    ].join("\n");
 
 const getTweetSearchStatus = (searchability: TweetAnalysisResult["tweet"]["searchability"]): string =>
     ({
@@ -181,4 +225,9 @@ ${translations.siteURL}
     `.trim();
 };
 
-export { generateShareTextForTweet, generateShareTextForProfile };
+export {
+    generateShareTextForTweet,
+    generateShareTextForProfile,
+    generateShareTextForXwebProfile,
+    generateShareTextForXwebTweet
+};
