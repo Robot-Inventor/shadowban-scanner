@@ -12,7 +12,7 @@
         "css-loader": "^7.0.0",
         "lit": "^3.0.2",
         "style-loader": "^4.0.0",
-        "twi-ext": "^1.4.1",
+        "twi-ext": "^1.4.2",
         "typescript": "^6.0.3",
         "web-ext": "^10.0.0",
         "webextension-polyfill": "^0.12.0",
@@ -1444,7 +1444,7 @@
 
     "tsrs": ["tsrs@0.23.0-ts7.1.0-beta", "", { "optionalDependencies": { "@tsrs/darwin-arm64": "0.23.0-ts7.1.0-beta", "@tsrs/darwin-x64": "0.23.0-ts7.1.0-beta", "@tsrs/linux-arm64-gnu": "0.23.0-ts7.1.0-beta", "@tsrs/linux-arm64-musl": "0.23.0-ts7.1.0-beta", "@tsrs/linux-x64-gnu": "0.23.0-ts7.1.0-beta", "@tsrs/linux-x64-musl": "0.23.0-ts7.1.0-beta", "@tsrs/win32-x64": "0.23.0-ts7.1.0-beta" }, "bin": { "tsrs": "./bin/tsrs", "tsrs-lint": "./bin/tsrs-lint" } }, "sha512-A7UU5bUA8caDkidkMfrfeF4etU92ODZxasCqIb1eaJ36+BAZgyZ6Znq7NVu/c1HFG57E6la/TeofpZhPdgmLBw=="],
 
-    "twi-ext": ["twi-ext@1.4.1", "", { "dependencies": { "async-query": "^3.0.6" } }, "sha512-7EgEuoNgyVAMaajizmPrgvcw/sQ9yM95DPmNipsv28NLpjCfgEQynDzmUZ6FfcFGloLaZZtRJW3DpM8nxIbTIQ=="],
+    "twi-ext": ["twi-ext@1.4.2", "", { "dependencies": { "async-query": "^3.0.6" } }, "sha512-61ywWEoCRbhc1eH0c5yaN0n01yy2EIBSHtUAIaMY0YwF90rk6dtNGCy4cFmjZWVZvx7ldLAnoIXbhr51hieFig=="],
 
     "type-check": ["type-check@0.4.0", "", { "dependencies": { "prelude-ls": "^1.2.1" } }, "sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew=="],
 
