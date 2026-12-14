@@ -1,6 +1,6 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
+    "tsrs": true,
     "project": ["src/**/*.ts", "script/**/*.ts"],
-    "entry": ["src/ts/userScript/*.ts", "script/**/*.ts"],
-    "ignore": ["tsconfig.json"]
+    "entry": ["src/ts/userScript/*.ts", "script/**/*.ts"]
 }

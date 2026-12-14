@@ -5,7 +5,6 @@ import {
     LightningCssMinimizerRspackPlugin,
     SwcJsMinimizerRspackPlugin
 } from "@rspack/core";
-import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
 import LicensePlugin from "webpack-license-plugin";
 import { defineConfig } from "@rspack/cli";
 import { exec } from "node:child_process";
@@ -279,7 +278,6 @@ const config = defineConfig((env) => ({
             unacceptableLicenseTest,
             includeNoticeText: true
         }),
-        new ForkTsCheckerWebpackPlugin(),
         precompile.rspack({
             // Rspack 2.3 rejects rebuildModule after finishMake, which pruning calls in finishModules.
             prune: false
