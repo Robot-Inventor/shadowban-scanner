@@ -32,7 +32,7 @@ class RunCommandsPlugin {
     }
 
     private static updateManifest(): void {
-        exec("node ./script/copyManifest.ts", (err, stdout) => {
+        exec("bun ./script/copyManifest.ts", (err, stdout) => {
             if (err) {
                 // oxlint-disable-next-line no-console
                 console.error(`Error: ${err.message}`);
@@ -44,7 +44,7 @@ class RunCommandsPlugin {
     }
 
     private static updatePrivacyPolicy(callback?: () => void): void {
-        exec("node ./script/updatePrivacyPolicy.ts", (err, stdout) => {
+        exec("bun ./script/updatePrivacyPolicy.ts", (err, stdout) => {
             if (err) {
                 // oxlint-disable-next-line no-console
                 console.error(`Error: ${err.message}`);
@@ -118,7 +118,7 @@ class RunCommandsPlugin {
             isFirstRun = false;
 
             if (this.env["updateUserScripts"]) {
-                exec("node ./script/addUserScriptsComment.ts", (err, stdout) => {
+                exec("bun ./script/addUserScriptsComment.ts", (err, stdout) => {
                     if (err) {
                         // oxlint-disable-next-line no-console
                         console.error(`Error: ${err.message}`);

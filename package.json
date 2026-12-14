@@ -21,13 +21,13 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "knip && oxlint --type-check src script rspack.config.ts && node ./script/addonsLinter.ts",
+    "lint": "knip && oxlint --type-check src script rspack.config.ts && bun ./script/addonsLinter.ts",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "build": "cross-env NODE_ENV=production bunx rspack build",
     "dev": "cross-env NODE_ENV=development bunx rspack build --watch",
     "ci:build": "cross-env NODE_ENV=production bunx rspack build --env updateUserScripts",
-    "package": "node ./script/package.ts",
+    "package": "bun ./script/package.ts",
     "version": "bun run package && git add ."
   },
   "dependencies": {
