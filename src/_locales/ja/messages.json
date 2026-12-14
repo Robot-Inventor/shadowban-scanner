@@ -81,7 +81,7 @@
         "message": "Shadowban Scannerは類似の他のツールと同様に、偽陽性や偽陰性が発生することがあります。仕組みについて詳しくは<a href=\"https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/ja/about-shadowban.md\" target=\"blank\">こちら</a>を参照してください。"
     },
     "openProfileForDetailedAccountStatus": {
-        "message": "※このアカウントの情報の一部が不足しています。プロフィールページに移動すると正確な判定を確認できるようになります。"
+        "message": "このアカウントの情報の一部が不足しています。プロフィールページに移動すると正確な判定を確認できるようになります。"
     },
     "translatedByAI": {
         "message": "",

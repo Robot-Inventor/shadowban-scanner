@@ -1,9 +1,13 @@
 // oxlint-disable-next-line import-x/no-unassigned-import
 import "@material/web/button/filled-button";
 import { LitElement, type PropertyValues, css, html } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import type { TranslationKey } from "../../types/common/translator";
 import { classMap } from "lit/directives/class-map.js";
+
+const WARNING_TOOLTIP_FLIP_THRESHOLD_PX = 120;
+const WARNING_TOOLTIP_VIEWPORT_MARGIN_PX = 8;
+const WARNING_TOOLTIP_LIGHT_TEXT_SUM_THRESHOLD = 384;
 
 type SbsMessageDetails = Array<
     | TranslationKey
@@ -47,6 +51,18 @@ class SbsMessage extends LitElement {
 
     @property({ reflect: true, type: String })
     public textColor = "white";
+
+    @state()
+    private isWarningTooltipOpen = false;
+
+    @state()
+    private isWarningTooltipFlipped = false;
+
+    @state()
+    private isWarningTooltipDismissed = false;
+
+    @state()
+    private warningTooltipShiftX = 0;
 
     public static override styles = css`
         * {
@@ -131,6 +147,121 @@ class SbsMessage extends LitElement {
             animation: loading-animation 1.5s linear infinite;
         }
 
+        .shadowban-scanner-message .shadowban-scanner-warning-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-left: 0.25em;
+            vertical-align: middle;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-button {
+            display: inline-flex;
+            padding: 0.35em;
+            line-height: 0;
+            border-radius: 50%;
+        }
+
+        .shadowban-scanner-warning-icon {
+            display: block;
+            width: 1em;
+            height: 1em;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-message-warning-icon {
+            display: inline-block;
+            margin-right: 0.25em;
+            vertical-align: middle;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-message-summary {
+            font-feature-settings: "palt";
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-name {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            min-width: 0;
+            min-height: 0;
+            background: none;
+            white-space: nowrap;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-tooltip {
+            position: absolute;
+            bottom: calc(100% + 0.5em);
+            left: 50%;
+            z-index: 1;
+            width: max-content;
+            max-width: min(20rem, 80vw);
+            min-width: 0;
+            min-height: 0;
+            padding: 0.75em;
+            border-radius: 0.5em;
+            background: var(--md-sys-color-on-primary);
+            color: var(--warning-tooltip-text-color);
+            box-shadow: 0 0.25em 1em rgb(0 0 0 / 0.3);
+            opacity: 0;
+            visibility: hidden;
+            --warning-tooltip-shift-y: 0.25em;
+            transform: translateX(calc(-50% + var(--warning-tooltip-shift-x, 0px)))
+                translateY(var(--warning-tooltip-shift-y));
+            transition:
+                opacity 0.15s,
+                transform 0.15s,
+                visibility 0s 0.15s;
+            pointer-events: none;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-wrapper:hover .shadowban-scanner-warning-tooltip,
+        .shadowban-scanner-message .shadowban-scanner-warning-wrapper:focus-within .shadowban-scanner-warning-tooltip,
+        .shadowban-scanner-message .shadowban-scanner-warning-wrapper-open .shadowban-scanner-warning-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(calc(-50% + var(--warning-tooltip-shift-x, 0px))) translateY(0);
+            transition:
+                opacity 0.15s,
+                transform 0.15s;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-wrapper-flipped .shadowban-scanner-warning-tooltip {
+            top: calc(100% + 0.5em);
+            bottom: auto;
+            --warning-tooltip-shift-y: -0.25em;
+        }
+
+        .shadowban-scanner-message .shadowban-scanner-warning-tooltip::after {
+            content: "";
+            position: absolute;
+            left: calc(50% - var(--warning-tooltip-shift-x, 0px));
+            bottom: -0.5em;
+            transform: translateX(-50%);
+            border: 0.5em solid transparent;
+            border-top-color: var(--md-sys-color-on-primary);
+            border-bottom: none;
+        }
+
+        .shadowban-scanner-message
+            .shadowban-scanner-warning-wrapper-flipped
+            .shadowban-scanner-warning-tooltip::after {
+            top: -0.5em;
+            bottom: auto;
+            border-top: none;
+            border-bottom: 0.5em solid var(--md-sys-color-on-primary);
+        }
+
+        .shadowban-scanner-message
+            .shadowban-scanner-warning-wrapper-dismissed:hover
+            .shadowban-scanner-warning-tooltip,
+        .shadowban-scanner-message
+            .shadowban-scanner-warning-wrapper-dismissed:focus-within
+            .shadowban-scanner-warning-tooltip {
+            opacity: 0;
+            visibility: hidden;
+        }
+
         @keyframes loading-animation {
             0% {
                 background-position: 200% 0%;
@@ -145,6 +276,69 @@ class SbsMessage extends LitElement {
 
     private expand(): void {
         this.isExpanded = true;
+    }
+
+    private getWarningTooltipTextColor(): string {
+        const rgbValues = this.textColor.match(/\d+/g);
+        if (!rgbValues || rgbValues.length < 3) return "black";
+
+        const brightnessSum = rgbValues
+            .slice(0, 3)
+            .map((value) => Number.parseInt(value, 10))
+            .reduce((total, value) => total + value, 0);
+
+        return brightnessSum < WARNING_TOOLTIP_LIGHT_TEXT_SUM_THRESHOLD ? "white" : "black";
+    }
+
+    private updateWarningTooltipPosition(event: Event): void {
+        this.isWarningTooltipDismissed = false;
+
+        const { currentTarget } = event;
+        if (!(currentTarget instanceof HTMLElement)) return;
+
+        this.isWarningTooltipFlipped = currentTarget.getBoundingClientRect().top < WARNING_TOOLTIP_FLIP_THRESHOLD_PX;
+
+        const wrapper = currentTarget.closest(".shadowban-scanner-warning-wrapper");
+        if (!(wrapper instanceof HTMLElement)) return;
+
+        const tooltip = wrapper.querySelector(".shadowban-scanner-warning-tooltip");
+        if (!(tooltip instanceof HTMLElement)) return;
+
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const bubbleWidth = tooltip.offsetWidth;
+        const desiredLeft = wrapperRect.left + wrapperRect.width / 2 - bubbleWidth / 2;
+        const clampedLeft = Math.min(
+            Math.max(desiredLeft, WARNING_TOOLTIP_VIEWPORT_MARGIN_PX),
+            Math.max(
+                WARNING_TOOLTIP_VIEWPORT_MARGIN_PX,
+                window.innerWidth - WARNING_TOOLTIP_VIEWPORT_MARGIN_PX - bubbleWidth
+            )
+        );
+        this.warningTooltipShiftX = Math.round(clampedLeft - desiredLeft);
+    }
+
+    private toggleWarningTooltip(event: Event): void {
+        event.preventDefault();
+        event.stopPropagation();
+        this.updateWarningTooltipPosition(event);
+        this.isWarningTooltipOpen = !this.isWarningTooltipOpen;
+        this.isWarningTooltipDismissed = !this.isWarningTooltipOpen;
+    }
+
+    private closeWarningTooltipOnEscape(event: Event): void {
+        if (!(event instanceof KeyboardEvent) || event.key !== "Escape") return;
+
+        this.isWarningTooltipOpen = false;
+        this.isWarningTooltipDismissed = true;
+
+        const { currentTarget } = event;
+        if (currentTarget instanceof HTMLElement) {
+            currentTarget.blur();
+        }
+    }
+
+    private closeWarningTooltipOnFocusOut(): void {
+        this.isWarningTooltipOpen = false;
     }
 
     private tweetButtonClicked(event: Event): void {
@@ -173,6 +367,62 @@ class SbsMessage extends LitElement {
         return html`<button @click=${this.expand.bind(this)} data-sb-translation="showMore"></button>`;
     }
 
+    private getAlertIcon(): ReturnType<typeof html> {
+        return html`
+            <svg
+                class="shadowban-scanner-warning-icon"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <circle cx="32.083" cy="32.083" r="28.917" stroke-width="6" stroke="currentColor" fill="none"></circle>
+                <path
+                    d="M29.9792 35.2661L29.2766 16.5928H34.7706L34.0496 35.2661H29.9792ZM31.9767 49.4072C31.4142 49.4072 30.8907 49.2666 30.4063 48.9853C29.9376 48.7041 29.5547 48.329 29.2578 47.8603C28.9766 47.3759 28.8359 46.8446 28.8359 46.2664C28.8359 45.3757 29.1406 44.6257 29.7501 44.0163C30.3751 43.3912 31.1173 43.0787 31.9767 43.0787C32.8674 43.0787 33.6175 43.3912 34.2269 44.0163C34.8519 44.6257 35.1644 45.3757 35.1644 46.2664C35.1644 47.1258 34.8519 47.8681 34.2269 48.4931C33.6175 49.1025 32.8674 49.4072 31.9767 49.4072Z"
+                    fill="currentColor"
+                ></path>
+            </svg>
+        `;
+    }
+
+    private getWarningIcon(): "" | ReturnType<typeof html> {
+        if (!this.warning || this.isExpanded) return "";
+
+        const wrapperClasses = classMap({
+            "shadowban-scanner-warning-wrapper": true,
+            "shadowban-scanner-warning-wrapper-dismissed": this.isWarningTooltipDismissed,
+            "shadowban-scanner-warning-wrapper-flipped": this.isWarningTooltipFlipped,
+            "shadowban-scanner-warning-wrapper-open": this.isWarningTooltipOpen
+        });
+
+        return html`
+            <span
+                class=${wrapperClasses}
+                style="--warning-tooltip-shift-x: ${this.warningTooltipShiftX}px;"
+                @mouseenter=${this.updateWarningTooltipPosition.bind(this)}
+                @focusin=${this.updateWarningTooltipPosition.bind(this)}
+            >
+                <button
+                    type="button"
+                    class="shadowban-scanner-warning-button"
+                    aria-expanded=${this.isWarningTooltipOpen}
+                    @click=${this.toggleWarningTooltip.bind(this)}
+                    @keydown=${this.closeWarningTooltipOnEscape.bind(this)}
+                    @focusout=${this.closeWarningTooltipOnFocusOut.bind(this)}
+                >
+                    ${this.getAlertIcon()}
+                    <span class="shadowban-scanner-warning-name" data-sb-translation=${this.warning}></span>
+                </button>
+                <span
+                    class="shadowban-scanner-warning-tooltip"
+                    role="tooltip"
+                    data-sb-translation=${this.warning}
+                ></span>
+            </span>
+        `;
+    }
+
     private getWarning(): "" | ReturnType<typeof html> {
         if (!this.warning) return "";
 
@@ -181,7 +431,10 @@ class SbsMessage extends LitElement {
             "shadowban-scanner-message-warning": true
         });
 
-        return html`<div class=${warningClasses} data-sb-translation=${this.warning}></div>`;
+        return html`<div class=${warningClasses}>
+            <span class="shadowban-scanner-message-warning-icon">${this.getAlertIcon()}</span
+            ><span data-sb-translation=${this.warning}></span>
+        </div>`;
     }
 
     private getDetails(): "" | ReturnType<typeof html> {
@@ -244,12 +497,12 @@ class SbsMessage extends LitElement {
         return html`
             <div
                 class=${outerClasses}
-                style="--md-sys-color-on-primary: ${this.textColor};"
+                style="--md-sys-color-on-primary: ${this.textColor}; --warning-tooltip-text-color: ${this.getWarningTooltipTextColor()};"
                 @click=${SbsMessage.cancelClickEvent.bind(this)}
             >
-                <span data-sb-translation=${this.summary}></span>
-                ${this.getShowMoreButton()} ${this.getDetails()} ${this.getWarning()} ${this.getNotes()}
-                ${this.getTweetButton()}
+                <span class="shadowban-scanner-message-summary" data-sb-translation=${this.summary}></span
+                >${this.getWarningIcon()} ${this.getShowMoreButton()} ${this.getDetails()} ${this.getWarning()}
+                ${this.getNotes()} ${this.getTweetButton()}
             </div>
         `;
     }

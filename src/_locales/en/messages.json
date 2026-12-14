@@ -81,7 +81,7 @@
         "message": "Like other similar tools, Shadowban Scanner can produce false positives and false negatives. For more details on how it works, click <a href=\"https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/en/about-shadowban.md\" target=\"blank\">here</a>."
     },
     "openProfileForDetailedAccountStatus": {
-        "message": "Note: Some account information is missing. Open the profile page to see an accurate result."
+        "message": "Some account information is missing. Open the profile page to see an accurate result."
     },
     "translatedByAI": {
         "message": "Translated from Japanese to English by AI. If you notice any issues, please contact <a href=\"https://x.com/keita_roboin\" target=\"_blank\">@keita_roboin</a> via DM or visit the <a href=\"https://github.com/Robot-Inventor/shadowban-scanner/\" target=\"_blank\">GitHub repository</a>.",

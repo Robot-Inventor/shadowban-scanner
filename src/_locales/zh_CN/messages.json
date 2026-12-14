@@ -81,7 +81,7 @@
         "message": "Shadowban Scanner 和其他类似功能的工具一样，可能会产生误判的情况。有关扩展运作方式的详细信息，请参考<a href=\"https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/en/about-shadowban.md\" target=\"blank\">这里</a>。"
     },
     "openProfileForDetailedAccountStatus": {
-        "message": "※此账户的部分信息不足。打开个人资料页面即可查看准确判定。"
+        "message": "此账户的部分信息不足。打开个人资料页面即可查看准确判定。"
     },
     "translatedByAI": {
         "message": "",
