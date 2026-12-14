@@ -50,7 +50,7 @@
     "@robot-inventor/tsconfig-base": "^7.0.0",
     "@rspack/cli": "^2.0.0",
     "@rspack/core": "^2.0.0",
-    "@types/addons-linter": "^6.16.0",
+    "@types/addons-linter": "^6.16.1",
     "@types/node": "^26.6.1",
     "@types/webextension-polyfill": "^0.12.0",
     "@typia/unplugin": "^12.0.1",
