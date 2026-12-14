@@ -21,7 +21,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "oxlint src script rspack.config.ts && knip && node ./script/addonsLinter.ts",
+    "lint": "knip && oxlint --type-check src script rspack.config.ts && node ./script/addonsLinter.ts",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "build": "cross-env NODE_ENV=production bunx rspack build",
@@ -40,7 +40,6 @@
     "lit": "^3.0.2",
     "style-loader": "^4.0.0",
     "twi-ext": "^1.4.2",
-    "typescript": "^6.0.3",
     "web-ext": "^10.0.0",
     "webextension-polyfill": "^0.12.0",
     "webpack-license-plugin": "^4.4.2"
@@ -55,7 +54,6 @@
     "@types/node": "^26.6.12",
     "@types/webextension-polyfill": "^0.12.6",
     "cross-env": "^10.1.0",
-    "fork-ts-checker-webpack-plugin": "^9.2.4",
     "knip": "^6.56.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0"
