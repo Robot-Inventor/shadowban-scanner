@@ -19,7 +19,7 @@
         "webpack-license-plugin": "^4.4.2",
       },
       "devDependencies": {
-        "@ark/aot": "^3.0.6",
+        "@ark/aot": "^3.0.9",
         "@robot-inventor/oxlint-config": "^2.2.2",
         "@robot-inventor/tsconfig-base": "^7.2.0",
         "@rspack/cli": "^2.3.7",
@@ -35,7 +35,7 @@
     },
   },
   "packages": {
-    "@ark/aot": ["@ark/aot@3.0.6", "", { "dependencies": { "@jridgewell/sourcemap-codec": "1.5.5", "magic-string": "0.30.19", "oxc-parser": "0.153.0", "oxc-resolver": "11.24.2", "unplugin": "3.4.0" }, "peerDependencies": { "arktype": "3.0.6", "eslint": ">=9", "tsrs": "*", "typescript": ">=5.5" }, "optionalPeers": ["eslint", "tsrs", "typescript"] }, "sha512-xFzExNPjGYzLSQBWp1exQ/6elx1Ja4eZ1OSA47F982QA5vpm2Uw0JL9Ll7x84bb+KG8Xp/e4l4Wza+tx9/MVIA=="],
+    "@ark/aot": ["@ark/aot@3.0.9", "", { "dependencies": { "@jridgewell/sourcemap-codec": "1.5.5", "magic-string": "0.30.19", "oxc-parser": "0.153.0", "oxc-resolver": "11.24.2", "unplugin": "3.4.0" }, "peerDependencies": { "arktype": "3.0.9", "eslint": ">=9", "tsrs": "*", "typescript": ">=5.5" }, "optionalPeers": ["eslint", "tsrs", "typescript"] }, "sha512-NpzWygCz+P2KIogMgB6wi6vrAslKLMSw2RnZzqCxDcpWzpOankxmjMacznf3SWWdNDrYlgnDdBkd6k/2TGQdBw=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
