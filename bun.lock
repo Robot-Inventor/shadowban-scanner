@@ -5,7 +5,7 @@
     "": {
       "name": "shadowban-scanner",
       "dependencies": {
-        "@material/web": "^2.0.0",
+        "@material/web": "^2.5.0",
         "addons-linter": "^10.0.0",
         "arktype": "^3.0.6",
         "chokidar": "^6.0.1",
