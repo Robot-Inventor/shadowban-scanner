@@ -54,7 +54,7 @@ class Core {
     }
 
     private static updateColorScheme(colorScheme: ReturnType<typeof getColorScheme>): void {
-        document.body.setAttribute("data-color-scheme", colorScheme === "light" ? "light" : "dark");
+        document.body.dataset["colorScheme"] = colorScheme;
     }
 
     private checkProfile(profile: Profile): void {
