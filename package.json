@@ -1,6 +1,6 @@
 {
   "name": "shadowban-scanner",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "description": "A browser extension that detects shadowbans on X (formerly Twitter).",
   "keywords": [
     "extension",
