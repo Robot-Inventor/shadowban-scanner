@@ -126,6 +126,9 @@
     "settingsShowNotesInMessages": {
         "message": "Display notes at the bottom of the message"
     },
+    "settingsShowWarningWhenDataIsMissing": {
+        "message": "Show a warning when data is missing"
+    },
     "settingsShowTweetButton": {
         "message": "Display buttons to post the results"
     },

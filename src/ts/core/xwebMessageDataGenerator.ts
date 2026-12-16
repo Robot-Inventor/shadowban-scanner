@@ -126,7 +126,7 @@ const generateMessageDataForXwebTweet = (
         type: "tweet"
     };
 
-    if (typeof data.props.user?.possibly_sensitive === "undefined") {
+    if (options.showWarningWhenDataIsMissing && typeof data.props.user?.possibly_sensitive === "undefined") {
         messageData.warning = "openProfileForDetailedAccountStatus";
     }
 

@@ -63,6 +63,11 @@ const SETTINGS_ITEMS = [
                 type: "checkbox"
             },
             {
+                settingsName: "showWarningWhenDataIsMissing",
+                translationKey: "settingsShowWarningWhenDataIsMissing",
+                type: "checkbox"
+            },
+            {
                 settingsName: "showTweetButton",
                 translationKey: "settingsShowTweetButton",
                 type: "checkbox"

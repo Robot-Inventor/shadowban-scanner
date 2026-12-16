@@ -11,7 +11,8 @@ const settingsSchema = type({
     showMessagesInUnproblematicTweets: "boolean",
     showNotesInMessages: "boolean",
     showReleaseNotes: "boolean",
-    showTweetButton: "boolean"
+    showTweetButton: "boolean",
+    showWarningWhenDataIsMissing: "boolean"
 });
 
 type Settings = typeof settingsSchema.infer;
