@@ -126,6 +126,9 @@
     "settingsShowNotesInMessages": {
         "message": "メッセージ下部に注意書きを表示"
     },
+    "settingsShowWarningWhenDataIsMissing": {
+        "message": "データが欠損している場合に注意書きを表示"
+    },
     "settingsShowTweetButton": {
         "message": "結果をポストするボタンを表示"
     },

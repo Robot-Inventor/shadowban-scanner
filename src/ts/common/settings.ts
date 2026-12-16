@@ -15,7 +15,8 @@ const DEFAULT_SETTINGS = {
     showMessagesInUnproblematicTweets: false,
     showNotesInMessages: true,
     showReleaseNotes: true,
-    showTweetButton: true
+    showTweetButton: true,
+    showWarningWhenDataIsMissing: true
 } as const satisfies Settings;
 
 /**

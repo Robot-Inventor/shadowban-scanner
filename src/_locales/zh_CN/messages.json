@@ -126,6 +126,10 @@
     "settingsShowNotesInMessages": {
         "message": "在消息底部显示注释"
     },
+    "settingsShowWarningWhenDataIsMissing": {
+        "message": "数据缺失时显示警告",
+        "description": "This field was translated by machine translation."
+    },
     "settingsShowTweetButton": {
         "message": "显示分享按钮"
     },

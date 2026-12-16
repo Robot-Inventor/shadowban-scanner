@@ -126,6 +126,10 @@
     "settingsShowNotesInMessages": {
         "message": "메시지 하단에 메모 표시"
     },
+    "settingsShowWarningWhenDataIsMissing": {
+        "message": "데이터가 누락된 경우 경고 표시",
+        "description": "This field was translated by machine translation."
+    },
     "settingsShowTweetButton": {
         "message": "결과 포스트하기 버튼 표시"
     },
