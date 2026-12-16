@@ -33,7 +33,7 @@
   "dependencies": {
     "@material/web": "^2.5.0",
     "addons-linter": "^10.18.0",
-    "arktype": "^3.0.9",
+    "arktype": "^3.0.10",
     "chokidar": "^6.0.1",
     "colors": "^1.4.0",
     "css-loader": "^7.1.5",
