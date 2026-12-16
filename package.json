@@ -45,7 +45,7 @@
     "webpack-license-plugin": "^4.4.2"
   },
   "devDependencies": {
-    "@ark/aot": "^3.0.9",
+    "@ark/aot": "^3.0.10",
     "@robot-inventor/oxlint-config": "^2.2.2",
     "@robot-inventor/tsconfig-base": "^7.2.0",
     "@rspack/cli": "^2.3.7",
