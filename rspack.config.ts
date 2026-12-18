@@ -1,5 +1,4 @@
 import { CopyRspackPlugin, CssExtractRspackPlugin, HtmlRspackPlugin } from "@rspack/core";
-import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
 import { defineConfig } from "@rspack/cli";
 import translationJa from "./src/translations/ja.json" with { type: "json" };
 import translationEn from "./src/translations/en.json" with { type: "json" };
@@ -165,8 +164,7 @@ const config = defineConfig({
             templateParameters: {
                 ...translationHi
             }
-        }),
-        new ForkTsCheckerWebpackPlugin()
+        })
     ]
 });
 
