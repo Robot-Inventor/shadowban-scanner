@@ -17,8 +17,8 @@
   "devDependencies": {
     "@robot-inventor/oxlint-config": "^2.2.2",
     "@robot-inventor/tsconfig-base": "^7.2.0",
-    "@rspack/cli": "^2.0.0",
-    "@rspack/core": "^2.0.0",
+    "@rspack/cli": "^2.3.7",
+    "@rspack/core": "^2.3.7",
     "@rspack/dev-server": "^2.2.3",
     "@typescript/native": "npm:typescript@^7.0.2",
     "cross-env": "^10.1.0",
