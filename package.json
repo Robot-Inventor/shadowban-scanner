@@ -6,7 +6,7 @@
     "dev": "cross-env NODE_ENV=development rspack serve",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "lint": "tsc --noEmit && oxlint src && stylelint ./src/css/**/*.css"
+    "lint": "oxlint --type-check src && stylelint ./src/css/**/*.css"
   },
   "dependencies": {
     "@robot-inventor/ts-utils": "^0.8.9",
@@ -20,14 +20,11 @@
     "@rspack/cli": "^2.3.7",
     "@rspack/core": "^2.3.7",
     "@rspack/dev-server": "^2.2.3",
-    "@typescript/native": "npm:typescript@^7.1.2",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
-    "fork-ts-checker-webpack-plugin": "^9.2.4",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "stylelint": "^18.2.0",
-    "stylelint-config-standard": "^41.1.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "stylelint-config-standard": "^41.1.0"
   }
 }
