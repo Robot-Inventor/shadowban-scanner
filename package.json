@@ -6,7 +6,7 @@
     "dev": "cross-env NODE_ENV=development rspack serve",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "lint": "oxlint --type-check src && stylelint ./src/css/**/*.css"
+    "lint": "knip && oxlint --type-check src && stylelint ./src/css/**/*.css"
   },
   "dependencies": {
     "@robot-inventor/ts-utils": "^0.8.9",
@@ -22,6 +22,7 @@
     "@rspack/dev-server": "^2.2.3",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
+    "knip": "^6.56.2",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "stylelint": "^18.2.0",
