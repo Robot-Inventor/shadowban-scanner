@@ -8,7 +8,7 @@
         "@robot-inventor/ts-utils": "^0.8.9",
         "i18next": "^27.2.13",
         "i18next-browser-languagedetector": "^8.0.0",
-        "sweetalert2": "^11.10.8",
+        "sweetalert2": "^11.26.28",
       },
       "devDependencies": {
         "@robot-inventor/oxlint-config": "^2.2.2",
@@ -859,7 +859,7 @@
 
     "supports-preserve-symlinks-flag": ["supports-preserve-symlinks-flag@1.0.0", "", {}, "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w=="],
 
-    "sweetalert2": ["sweetalert2@11.26.25", "", {}, "sha512-+hunCOJdJ6FLj04T9YSLvvZXRjsvIkTeTKP2e4VF8CaBias961BTnWiSFAy7F/CM5eq3QK2Rraoc5Gzftslvkg=="],
+    "sweetalert2": ["sweetalert2@11.26.28", "", {}, "sha512-UCLlliU5dgAT9BKnCFYVd320uZukb219WyZQD+Tg441FSlR0YekSK25iPr0BaZqQ5Wjbj2ypku72dyEcPaK8lw=="],
 
     "tinyexec": ["tinyexec@1.5.1", "", {}, "sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw=="],
 
