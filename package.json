@@ -54,7 +54,7 @@
     "@types/node": "^26.6.12",
     "@types/webextension-polyfill": "^0.12.6",
     "cross-env": "^10.1.0",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0"
   }
