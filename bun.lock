@@ -15,7 +15,7 @@
         "@robot-inventor/tsconfig-base": "^7.2.0",
         "@rspack/cli": "^2.3.7",
         "@rspack/core": "^2.3.7",
-        "@rspack/dev-server": "^2.2.4",
+        "@rspack/dev-server": "^2.2.5",
         "cross-env": "^10.1.0",
         "css-loader": "^7.1.5",
         "knip": "^6.58.0",
@@ -303,7 +303,7 @@
 
     "@rspack/dev-middleware": ["@rspack/dev-middleware@2.0.7", "", { "peerDependencies": { "@rspack/core": "^2.0.0" }, "optionalPeers": ["@rspack/core"] }, "sha512-lavjRx3Gb3oGBkZH5Oici7Bwf5JFRphJ7/fFt5LfOSn+GrORbk420jxLlexGvtdJ4G/zKLVWY3gVRzW5XoBQCQ=="],
 
-    "@rspack/dev-server": ["@rspack/dev-server@2.2.4", "", { "dependencies": { "@rspack/dev-middleware": "^2.0.7" }, "peerDependencies": { "@rspack/core": "^2.0.0", "selfsigned": "^5.0.0" }, "optionalPeers": ["selfsigned"] }, "sha512-YDyE+64APxDq4gnRSgkkN4c2XOaaZk5I7NwzJowZ2W32IKou68oVRUXcXXR5ZoZwBtInIEp1S+sLwZn2BBOH8w=="],
+    "@rspack/dev-server": ["@rspack/dev-server@2.2.5", "", { "dependencies": { "@rspack/dev-middleware": "^2.0.7" }, "peerDependencies": { "@rspack/core": "^2.0.0", "selfsigned": "^5.0.0" }, "optionalPeers": ["selfsigned"] }, "sha512-81MJm2gIogWLFC72KDRcdUbx0UU42QPmRWMPqQiLzu2cV9vaWJXOYUaspYkvUKHRPNE3hQUQUGnLxW1+yLjG4Q=="],
 
     "@shaderfrog/glsl-parser": ["@shaderfrog/glsl-parser@7.0.1", "", {}, "sha512-8mpfsoPeRhesY3pOrzNZBL8uG6N5GVX1EHLBYbd4gzKs+c7vaEIqpTNK5VrffU33qQN4cwpP2v3u4aPPBU32sw=="],
 
