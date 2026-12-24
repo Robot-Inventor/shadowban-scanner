@@ -22,7 +22,7 @@
     "@rspack/dev-server": "^2.2.4",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "stylelint": "^18.3.0",
