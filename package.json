@@ -25,7 +25,7 @@
     "knip": "^6.57.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-standard": "^41.1.0"
   }
 }
